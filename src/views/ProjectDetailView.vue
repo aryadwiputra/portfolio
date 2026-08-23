@@ -65,11 +65,11 @@ function formatDate(dateStr: string | null): string {
 
       <!-- Case Study -->
       <div class="space-y-12">
-        <div>
+        <div v-if="project.challenge">
           <h2 class="text-xl font-semibold text-ink mb-4">Tantangan</h2>
           <p class="text-soft leading-relaxed">{{ project.challenge }}</p>
         </div>
-        <div>
+        <div v-if="project.solution">
           <h2 class="text-xl font-semibold text-ink mb-4">Solusi</h2>
           <p class="text-soft leading-relaxed">{{ project.solution }}</p>
         </div>
