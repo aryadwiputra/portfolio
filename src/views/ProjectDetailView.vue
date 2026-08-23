@@ -55,8 +55,8 @@ function formatDate(dateStr: string | null): string {
       <div v-if="project.gallery?.length" class="mb-12">
         <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
           <div v-for="img in project.gallery" :key="img.src" class="rounded-xl border border-line overflow-hidden">
-            <div class="aspect-video bg-surface flex items-center justify-center">
-              <span class="text-muted text-sm">{{ img.alt }}</span>
+            <div class="aspect-video bg-surface overflow-hidden">
+              <img :src="img.src" :alt="img.alt" class="w-full h-full object-cover" loading="lazy" />
             </div>
             <p class="px-4 py-3 text-xs text-muted border-t border-line">{{ img.label }}</p>
           </div>
