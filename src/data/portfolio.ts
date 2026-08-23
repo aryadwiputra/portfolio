@@ -104,9 +104,8 @@ export const PROJECTS = [
     features: ["Board & list tugas dengan drag-and-drop", "Assignment & deadline per anggota tim", "Checklist bertingkat + lampiran file", "Multi-workspace dengan visibility public/private", "Dashboard produktivitas dengan Chart.js", "Authorization berlapis: owner, member, admin"],
     outcome: "Tim kecil bisa mengelola pekerjaan kolaboratif dari satu tempat — bukan list terpisah. Progres card terlihat dari workflow status. Codebase siap dikembangkan karena arsitektur domain sudah dipisah pakai enum, policy, dan request.",
     gallery: [
-      { src: "/images/projects/plannify/1.png", alt: "Dashboard Plannify", label: "Dashboard & productivity chart" },
-      { src: "/images/projects/plannify/2.png", alt: "Board workspace", label: "Board workspace per status" },
-      { src: "/images/projects/plannify/3.png", alt: "Detail card", label: "Detail card: checklist, assignee, lampiran" },
+      { src: "/images/projects/plannify/1.png", alt: "Homepage Plannify", label: "Landing page" },
+      { src: "/images/projects/plannify/2.png", alt: "Dashboard Plannify", label: "Dashboard & to-do list" },
     ],
   },
   {
@@ -124,12 +123,6 @@ export const PROJECTS = [
     solution: "Laravel 10 monolith dengan route terpisah: publik, auth, admin. Service layer untuk logika bisnis kompleks — controller tetap tipis. Spatie Permission untuk RBAC admin. Service: Member, Post, EventPricing, KTA Signature, LegacyImport. Event pricing: period, rate, add-on, invoice, upload bukti bayar. KTA: PDF generator dengan preview + signed URL download.",
     features: ["Website publik: landing, artikel, profil organisasi, agenda event", "CMS konten (post, kategori, slider, visi-misi, struktur organisasi)", "Manajemen anggota dengan data terstruktur", "Generator KTA PDF dengan preview & download aman", "Event registration: custom field, pricing bertingkat, add-on", "Invoice & upload bukti bayar", "RBAC admin dengan Spatie Permission", "Migrasi konten legacy ke sistem baru"],
     outcome: "Admin mengelola website dan operasional dari satu dashboard. Publikasi konten tanpa kode. KTA bisa preview dan download. Event registration dari pencarian sampai konfirmasi pembayaran.",
-    gallery: [
-      { src: "/images/projects/hatti/1.png", alt: "Homepage HATTI", label: "Landing page publik" },
-      { src: "/images/projects/hatti/2.png", alt: "Dashboard admin anggota", label: "Manajemen anggota & KTA" },
-      { src: "/images/projects/hatti/3.png", alt: "Modul event", label: "Event registration & pricing" },
-      { src: "/images/projects/hatti/4.png", alt: "CMS konten", label: "Pengelolaan konten website" },
-    ],
   },
   {
     slug: "asetku",
@@ -146,10 +139,7 @@ export const PROJECTS = [
     features: ["Multi-organization workspace dengan organization switcher", "Registrasi aset: metadata, custom field, dokumen, foto, lokasi", "Asset lifecycle immutable: movement, loan, return, maintenance, audit, disposal", "Audit trail lengkap — tidak bisa dimanipulasi", "Public QR page untuk cek aset tanpa login", "RBAC: role, permission, impersonation, delegation", "2FA TOTP + SSO Google & Microsoft 365", "Dashboard KPI, reporting inventory & maintenance cost", "API v1 via Sanctum, dokumentasi OpenAPI via Scramble"],
     outcome: "Pencatatan aset terstruktur dari onboarding sampai aktivitas harian. Histori immutable — auditor puas. Tim operasional akses data dari dashboard, filter, atau scan QR di lapangan.",
     gallery: [
-      { src: "/images/projects/asetku/1.png", alt: "Dashboard Asetku", label: "Dashboard KPI aset" },
-      { src: "/images/projects/asetku/2.png", alt: "Manajemen aset", label: "Daftar aset dengan filter" },
-      { src: "/images/projects/asetku/3.png", alt: "Audit trail", label: "Lifecycle & audit trail" },
-      { src: "/images/projects/asetku/4.png", alt: "QR publik", label: "Halaman publik QR aset" },
+      { src: "/images/projects/asetku/1.png", alt: "Homepage Asetku", label: "Landing page" },
     ],
   },
   {
@@ -167,11 +157,8 @@ export const PROJECTS = [
     features: ["Katalog event publik dengan filter kategori & upcoming", "Checkout multi-tier ticket dengan keranjang sesi", "E-ticket PDF per tiket unit dengan QR code unik", "Admin panel: CRUD event, approval pembayaran", "QR code scanner untuk validasi check-in", "Email notification pengiriman e-ticket", "Soft delete di tabel utama"],
     outcome: "Publik beli tiket tanpa kontak manual panitia. Admin manage event, tiket, transaksi dari satu panel. Penjualan dan check-in paperless dan terverifikasi.",
     gallery: [
-      { src: "/images/projects/tickety/1.png", alt: "Halaman event", label: "Katalog event publik" },
-      { src: "/images/projects/tickety/2.png", alt: "Checkout", label: "Alur checkout tiket" },
-      { src: "/images/projects/tickety/3.png", alt: "Admin event", label: "Dashboard admin event" },
-      { src: "/images/projects/tickety/4.png", alt: "Scan QR", label: "Validasi check-in QR" },
-      { src: "/images/projects/tickety/5.png", alt: "E-ticket PDF", label: "Contoh e-ticket PDF" },
+      { src: "/images/projects/tickety/1.png", alt: "Homepage Tickety", label: "Landing page & event" },
+      { src: "/images/projects/tickety/2.png", alt: "Detail event", label: "Detail event" },
     ],
   },
   {
@@ -189,12 +176,6 @@ export const PROJECTS = [
     solution: "Laravel monolith dengan tiga area route berbeda (publik, admin, parent) dan guard terpisah. Website publik: landing page dinamis via CMS. Admin: kelola konten + kontrol PPDB. Parent portal: self-service pendaftaran + tracking status. Modul PPDB paling kompleks — entity Application, Applicant, Address, Guardian, Sibling, Payment, Document, RegistrationWave, AcademicYear, TestSchedule, TestResult. Laravolt Indonesia untuk data wilayah hirarkis. EmailService untuk notifikasi tiap state. DomPDF + Laravel Excel untuk output dokumen.",
     features: ["Website sekolah dinamis via CMS (hero, program, berita, testimonial)", "Dashboard admin CMS konten", "Formulir pendaftaran online dengan multi-step", "Upload & validasi dokumen", "Verifikasi pembayaran", "Penjadwalan tes seleksi", "Tracking status pendaftaran oleh wali murid", "Export Excel & PDF bukti pendaftaran", "Email notification tiap perubahan status", "Data alamat Indonesia hirarkis (Laravolt Indonesia)"],
     outcome: "Wali murid selesaikan seluruh proses PPDB dari satu portal — dari daftar hingga jadwal tes. Admin update konten website tanpa developer.",
-    gallery: [
-      { src: "/images/projects/taruna-insani/1.png", alt: "Landing page sekolah", label: "Website profil sekolah" },
-      { src: "/images/projects/taruna-insani/2.png", alt: "Dashboard admin", label: "Dashboard admin CMS & PPDB" },
-      { src: "/images/projects/taruna-insani/3.png", alt: "Portal wali murid", label: "Portal pendaftaran & tracking" },
-      { src: "/images/projects/taruna-insani/4.png", alt: "Verifikasi PPDB", label: "Verifikasi dokumen & status" },
-    ],
   },
   {
     slug: "pos-retail-operasional",
@@ -210,10 +191,6 @@ export const PROJECTS = [
     solution: "Aplikasi modular di satu codebase Laravel. Modul: POS (kasir), inventory (stock opname, mutasi), finance (receivable, payable, return), cashier shift, audit log. Middleware EnsureActiveCashierShift. PaymentGatewayManager dengan adapter pattern untuk Midtrans + Xendit. Satu transaksi -> update stock, profit, printable docs, payment status. Spatie Laravel Permission untuk RBAC. PDF: invoice, receipt, shipping, receivable, payable.",
     features: ["Transaksi kasir cepat real-time", "Manajemen inventory: stock opname, mutasi, tracking", "Piutang & hutang dagang", "Retur barang", "Shift kasir dengan EnsureActiveCashierShift", "CRM dasar untuk pelanggan", "Integrasi payment gateway Midtrans & Xendit via webhook", "Laporan operasional harian", "Dokumen PDF: invoice, receipt, shipping, receivable, payable", "Audit log perubahan data"],
     outcome: "Operasional toko — kasir, stok, dan laporan — berjalan dari satu sistem terpadu. Tidak ada lagi pembukuan manual. Stok akurat real-time.",
-    gallery: [
-      { src: "/images/projects/pos/1.png", alt: "Kasir POS", label: "Transaksi kasir" },
-      { src: "/images/projects/pos/2.png", alt: "Inventory", label: "Manajemen inventory & stok" },
-    ],
   },
 
   {
