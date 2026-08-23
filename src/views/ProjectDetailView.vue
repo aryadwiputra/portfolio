@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { computed } from 'vue'
+import { computed, ref, watch, onUnmounted } from 'vue'
 import { PROJECTS } from '@/data/portfolio'
 import Btn from '@/components/Btn.vue'
 
@@ -10,6 +10,49 @@ function formatDate(dateStr: string | null): string {
   if (!dateStr) return 'Sekarang'
   return new Date(dateStr).toLocaleDateString('id-ID', { month: 'short', year: 'numeric' })
 }
+
+// ---- Lightbox ----
+const lightboxIndex = ref<number | null>(null)
+
+function openLightbox(index: number) {
+  lightboxIndex.value = index
+}
+function closeLightbox() {
+  lightboxIndex.value = null
+}
+function prevImage() {
+  if (lightboxIndex.value === null || !project.value?.gallery) return
+  const len = project.value.gallery.length
+  lightboxIndex.value = (lightboxIndex.value - 1 + len) % len
+}
+function nextImage() {
+  if (lightboxIndex.value === null || !project.value?.gallery) return
+  const len = project.value.gallery.length
+  lightboxIndex.value = (lightboxIndex.value + 1) % len
+}
+
+function onKeydown(e: KeyboardEvent) {
+  if (lightboxIndex.value === null) return
+  if (e.key === 'Escape') closeLightbox()
+  if (e.key === 'ArrowLeft') prevImage()
+  if (e.key === 'ArrowRight') nextImage()
+}
+
+// lock body scroll while lightbox open
+const bodyOverflow = ref('')
+watch(lightboxIndex, (v) => {
+  if (v !== null) {
+    bodyOverflow.value = document.body.style.overflow
+    document.body.style.overflow = 'hidden'
+    window.addEventListener('keydown', onKeydown)
+  } else {
+    document.body.style.overflow = bodyOverflow.value
+    window.removeEventListener('keydown', onKeydown)
+  }
+})
+onUnmounted(() => {
+  window.removeEventListener('keydown', onKeydown)
+})
 </script>
 
 <template>
@@ -54,10 +97,24 @@ function formatDate(dateStr: string | null): string {
       <!-- Gallery -->
       <div v-if="project.gallery?.length" class="mb-12">
         <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-          <div v-for="img in project.gallery" :key="img.src" class="rounded-xl border border-line overflow-hidden">
-            <div class="aspect-video bg-surface overflow-hidden">
-              <img :src="img.src" :alt="img.alt" class="w-full h-full object-cover" loading="lazy" />
-            </div>
+          <div
+            v-for="(img, i) in project.gallery"
+            :key="img.src"
+            class="rounded-xl border border-line overflow-hidden group"
+          >
+            <button
+              class="aspect-video bg-surface overflow-hidden block w-full cursor-zoom-in focus:outline-none focus:ring-2 focus:ring-accent"
+              @click="openLightbox(i)"
+              :aria-label="'Perbesar: ' + img.alt"
+              type="button"
+            >
+              <img
+                :src="img.src"
+                :alt="img.alt"
+                class="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105"
+                loading="lazy"
+              />
+            </button>
             <p class="px-4 py-3 text-xs text-muted border-t border-line">{{ img.label }}</p>
           </div>
         </div>
@@ -96,4 +153,54 @@ function formatDate(dateStr: string | null): string {
       <NuxtLink to="/proyek" class="text-sm text-accent hover:underline mt-4 inline-block">← Kembali</NuxtLink>
     </div>
   </main>
+
+  <!-- Lightbox -->
+  <Teleport to="body">
+    <div
+      v-if="lightboxIndex !== null && project?.gallery?.length"
+      class="fixed inset-0 z-50 bg-black/90 flex items-center justify-center p-4 md:p-8"
+      role="dialog"
+      aria-modal="true"
+      :aria-label="project.gallery[lightboxIndex].alt"
+      @click.self="closeLightbox"
+    >
+      <!-- Close -->
+      <button
+        class="absolute top-4 right-4 w-11 h-11 rounded-full bg-white/10 hover:bg-white/20 text-white text-xl flex items-center justify-center transition-colors"
+        @click="closeLightbox"
+        aria-label="Tutup"
+        type="button"
+      >✕</button>
+
+      <!-- Prev -->
+      <button
+        v-if="project.gallery.length > 1"
+        class="absolute left-3 md:left-6 w-11 h-11 rounded-full bg-white/10 hover:bg-white/20 text-white text-xl flex items-center justify-center transition-colors"
+        @click="prevImage"
+        aria-label="Gambar sebelumnya"
+        type="button"
+      >‹</button>
+
+      <!-- Image -->
+      <figure class="max-h-full flex flex-col items-center">
+        <img
+          :src="project.gallery[lightboxIndex].src"
+          :alt="project.gallery[lightboxIndex].alt"
+          class="max-w-full max-h-[82vh] object-contain rounded-lg"
+        />
+        <figcaption v-if="project.gallery[lightboxIndex].label" class="mt-4 text-sm text-white/80">
+          {{ project.gallery[lightboxIndex].label }}
+        </figcaption>
+      </figure>
+
+      <!-- Next -->
+      <button
+        v-if="project.gallery.length > 1"
+        class="absolute right-3 md:right-6 w-11 h-11 rounded-full bg-white/10 hover:bg-white/20 text-white text-xl flex items-center justify-center transition-colors"
+        @click="nextImage"
+        aria-label="Gambar berikutnya"
+        type="button"
+      >›</button>
+    </div>
+  </Teleport>
 </template>
