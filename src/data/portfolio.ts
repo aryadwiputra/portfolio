@@ -83,9 +83,9 @@ export const PROJECTS = [
     features: ["4 e-book PHP sebagai roadmap belajar terstruktur", "Konten markdown dengan quiz interaktif per bab", "File-based CMS: tulis markdown, sync otomatis ke DB", "SSR React Router untuk SEO & performa", "CI/CD GitHub Actions — push main = auto-deploy", "Backend Bun/Hono yang hemat memory di VPS 2GB"],
     outcome: "Platform belajar coding dengan kurikulum runtut yang bisa diakses siapa saja. Menunjukkan kemampuan end-to-end: product thinking, content engineering, arsitektur, deployment, dan CI/CD.",
     gallery: [
-      { src: "/images/projects/marikoding/1.png", alt: "Homepage Marikoding", label: "Landing page & daftar e-book" },
-      { src: "/images/projects/marikoding/2.png", alt: "Detail e-book PHP Fondasi", label: "Struktur kurikulum e-book" },
-      { src: "/images/projects/marikoding/3.png", alt: "Halaman materi & quiz", label: "Materi bab + quiz interaktif" },
+      { src: "/images/projects/marikoding/1.webp", alt: "Homepage Marikoding", label: "Landing page & daftar e-book" },
+      { src: "/images/projects/marikoding/2.webp", alt: "Detail e-book PHP Fondasi", label: "Struktur kurikulum e-book" },
+      { src: "/images/projects/marikoding/3.webp", alt: "Halaman materi & quiz", label: "Materi bab + quiz interaktif" },
     ],
   },
   {
@@ -104,8 +104,8 @@ export const PROJECTS = [
     features: ["Board & list tugas dengan drag-and-drop", "Assignment & deadline per anggota tim", "Checklist bertingkat + lampiran file", "Multi-workspace dengan visibility public/private", "Dashboard produktivitas dengan Chart.js", "Authorization berlapis: owner, member, admin"],
     outcome: "Tim kecil bisa mengelola pekerjaan kolaboratif dari satu tempat — bukan list terpisah. Progres card terlihat dari workflow status. Codebase siap dikembangkan karena arsitektur domain sudah dipisah pakai enum, policy, dan request.",
     gallery: [
-      { src: "/images/projects/plannify/1.png", alt: "Homepage Plannify", label: "Landing page" },
-      { src: "/images/projects/plannify/2.png", alt: "Dashboard Plannify", label: "Dashboard & to-do list" },
+      { src: "/images/projects/plannify/1.webp", alt: "Homepage Plannify", label: "Landing page" },
+      { src: "/images/projects/plannify/2.webp", alt: "Dashboard Plannify", label: "Dashboard & to-do list" },
     ],
   },
   {
@@ -139,7 +139,7 @@ export const PROJECTS = [
     features: ["Multi-organization workspace dengan organization switcher", "Registrasi aset: metadata, custom field, dokumen, foto, lokasi", "Asset lifecycle immutable: movement, loan, return, maintenance, audit, disposal", "Audit trail lengkap — tidak bisa dimanipulasi", "Public QR page untuk cek aset tanpa login", "RBAC: role, permission, impersonation, delegation", "2FA TOTP + SSO Google & Microsoft 365", "Dashboard KPI, reporting inventory & maintenance cost", "API v1 via Sanctum, dokumentasi OpenAPI via Scramble"],
     outcome: "Pencatatan aset terstruktur dari onboarding sampai aktivitas harian. Histori immutable — auditor puas. Tim operasional akses data dari dashboard, filter, atau scan QR di lapangan.",
     gallery: [
-      { src: "/images/projects/asetku/1.png", alt: "Homepage Asetku", label: "Landing page" },
+      { src: "/images/projects/asetku/1.webp", alt: "Homepage Asetku", label: "Landing page" },
     ],
   },
   {
@@ -157,8 +157,8 @@ export const PROJECTS = [
     features: ["Katalog event publik dengan filter kategori & upcoming", "Checkout multi-tier ticket dengan keranjang sesi", "E-ticket PDF per tiket unit dengan QR code unik", "Admin panel: CRUD event, approval pembayaran", "QR code scanner untuk validasi check-in", "Email notification pengiriman e-ticket", "Soft delete di tabel utama"],
     outcome: "Publik beli tiket tanpa kontak manual panitia. Admin manage event, tiket, transaksi dari satu panel. Penjualan dan check-in paperless dan terverifikasi.",
     gallery: [
-      { src: "/images/projects/tickety/1.png", alt: "Homepage Tickety", label: "Landing page & event" },
-      { src: "/images/projects/tickety/2.png", alt: "Detail event", label: "Detail event" },
+      { src: "/images/projects/tickety/1.webp", alt: "Homepage Tickety", label: "Landing page & event" },
+      { src: "/images/projects/tickety/2.webp", alt: "Detail event", label: "Detail event" },
     ],
   },
   {
@@ -208,8 +208,8 @@ export const PROJECTS = [
     features: ["Katalog paket wisata ke berbagai destinasi", "Galeri foto per destinasi", "Detail perjalanan: durasi, jadwal, harga", "Testimoni wisatawan", "Halaman dashboard untuk pengguna"],
     outcome: "Wisatawan bisa menemukan dan membandingkan paket wisata dengan mudah, lengkap dengan informasi dan galeri yang meyakinkan sebelum memesan.",
     gallery: [
-      { src: "/images/projects/nomads/1.png", alt: "Homepage Nomads", label: "Landing page & daftar paket wisata" },
-      { src: "/images/projects/nomads/2.png", alt: "Detail paket wisata", label: "Detail perjalanan & galeri" },
+      { src: "/images/projects/nomads/1.webp", alt: "Homepage Nomads", label: "Landing page & daftar paket wisata" },
+      { src: "/images/projects/nomads/2.webp", alt: "Detail paket wisata", label: "Detail perjalanan & galeri" },
     ],
   },
   {
@@ -227,9 +227,9 @@ export const PROJECTS = [
     features: ["Katalog produk dengan kategori", "Halaman detail produk & review", "Keranjang belanja", "Alur checkout", "Dashboard penjual untuk kelola produk"],
     outcome: "Pembeli bisa berbelanja dengan mudah dari katalog hingga checkout, sementara penjual mengelola produk dan pesanan dari satu dashboard.",
     gallery: [
-      { src: "/images/projects/marketplace/1.png", alt: "Homepage Berkaos", label: "Landing page & katalog produk" },
-      { src: "/images/projects/marketplace/2.png", alt: "Detail produk", label: "Detail produk & review" },
-      { src: "/images/projects/marketplace/3.png", alt: "Kategori", label: "Halaman kategori" },
+      { src: "/images/projects/marketplace/1.webp", alt: "Homepage Berkaos", label: "Landing page & katalog produk" },
+      { src: "/images/projects/marketplace/2.webp", alt: "Detail produk", label: "Detail produk & review" },
+      { src: "/images/projects/marketplace/3.webp", alt: "Kategori", label: "Halaman kategori" },
     ],
   },
   {
@@ -247,7 +247,7 @@ export const PROJECTS = [
     features: ["Daftar dokter & spesialisasi", "Halaman detail dokter", "Pembuatan janji temu online", "Kategori layanan kesehatan", "Manajemen konsultasi"],
     outcome: "Pasien bisa menemukan dokter sesuai kebutuhan dan membuat janji temu secara online tanpa harus datang langsung ke rumah sakit.",
     gallery: [
-      { src: "/images/projects/doctor-appointment/1.png", alt: "Homepage MeetDoctor", label: "Landing page & kategori layanan" },
+      { src: "/images/projects/doctor-appointment/1.webp", alt: "Homepage MeetDoctor", label: "Landing page & kategori layanan" },
     ],
   },
   {
@@ -265,10 +265,10 @@ export const PROJECTS = [
     features: ["Kelola mata pelajaran & kelas", "Manajemen data siswa", "Pembuatan ujian & soal", "Sesi ujian terjadwal", "Laporan nilai siswa"],
     outcome: "Sekolah bisa menyelenggarakan ujian secara digital — dari pembuatan soal, penjadwalan, hingga penilaian — tanpa kertas dan lebih efisien.",
     gallery: [
-      { src: "/images/projects/ujian-sekolah/1.png", alt: "Dashboard admin", label: "Dashboard admin ujian" },
-      { src: "/images/projects/ujian-sekolah/2.png", alt: "Mata pelajaran", label: "Kelola mata pelajaran" },
-      { src: "/images/projects/ujian-sekolah/3.png", alt: "Data siswa", label: "Manajemen siswa" },
-      { src: "/images/projects/ujian-sekolah/4.png", alt: "Sesi ujian", label: "Jadwal sesi ujian" },
+      { src: "/images/projects/ujian-sekolah/1.webp", alt: "Dashboard admin", label: "Dashboard admin ujian" },
+      { src: "/images/projects/ujian-sekolah/2.webp", alt: "Mata pelajaran", label: "Kelola mata pelajaran" },
+      { src: "/images/projects/ujian-sekolah/3.webp", alt: "Data siswa", label: "Manajemen siswa" },
+      { src: "/images/projects/ujian-sekolah/4.webp", alt: "Sesi ujian", label: "Jadwal sesi ujian" },
     ],
   },
   {
@@ -286,8 +286,8 @@ export const PROJECTS = [
     features: ["Katalog mobil & motor", "Detail kendaraan", "Pemesanan / booking", "Halaman checkout", "Manajemen booking"],
     outcome: "Pelanggan bisa melihat dan memesan kendaraan sewaan dengan mudah, sementara pengelola mengelola katalog dan pemesanan dari satu tempat.",
     gallery: [
-      { src: "/images/projects/vrom-live/1.png", alt: "Homepage Vrom Live", label: "Landing page & katalog kendaraan" },
-      { src: "/images/projects/vrom-live/2.png", alt: "Detail kendaraan", label: "Detail kendaraan" },
+      { src: "/images/projects/vrom-live/1.webp", alt: "Homepage Vrom Live", label: "Landing page & katalog kendaraan" },
+      { src: "/images/projects/vrom-live/2.webp", alt: "Detail kendaraan", label: "Detail kendaraan" },
     ],
   },
 ]

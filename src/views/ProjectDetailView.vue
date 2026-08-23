@@ -111,8 +111,11 @@ onUnmounted(() => {
               <img
                 :src="img.src"
                 :alt="img.alt"
+                width="1200"
+                height="900"
                 class="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105"
                 loading="lazy"
+                decoding="async"
               />
             </button>
             <p class="px-4 py-3 text-xs text-muted border-t border-line">{{ img.label }}</p>
@@ -186,6 +189,8 @@ onUnmounted(() => {
         <img
           :src="project.gallery[lightboxIndex].src"
           :alt="project.gallery[lightboxIndex].alt"
+          width="1200"
+          height="900"
           class="max-w-full max-h-[82vh] object-contain rounded-lg"
         />
         <figcaption v-if="project.gallery[lightboxIndex].label" class="mt-4 text-sm text-white/80">
