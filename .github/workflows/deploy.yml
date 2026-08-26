@@ -1,0 +1,50 @@
+name: Deploy Portfolio
+
+on:
+  push:
+    branches: [main]
+
+jobs:
+  deploy:
+    name: Build & Deploy aryadwip.com
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Setup Bun
+        uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: latest
+
+      - name: Install dependencies
+        run: bun install --frozen-lockfile
+
+      - name: Build Nuxt
+        run: bun run build
+
+      - name: Deploy to VPS
+        uses: appleboy/ssh-action@v1.0.3
+        with:
+          host: ${{ secrets.VPS_HOST }}
+          username: ${{ secrets.VPS_USER }}
+          key: ${{ secrets.VPS_SSH_KEY }}
+          port: 22
+          script: |
+            cd /var/www/portfolio
+            # Pull latest code
+            sudo -u deploy git pull origin main
+            # Install deps & build as deploy user
+            sudo -u deploy /home/deploy/.bun/bin/bun install --frozen-lockfile
+            sudo -u deploy /home/deploy/.bun/bin/bun run build
+            # Fix permissions
+            sudo chown -R deploy:deploy /var/www/portfolio/.output
+            # Restart service
+            sudo systemctl restart portfolio.service
+            sleep 3
+            if systemctl is-active --quiet portfolio.service; then
+              echo "✅ Portfolio deployed successfully at $(date)"
+            else
+              echo "❌ Portfolio failed to start"
+              exit 1
+            fi
